@@ -1,5 +1,5 @@
 const CACHE_NAME = 'shambhavi-shell-v1'
-const APP_SHELL = ['/', '/favicon.svg']
+const APP_SHELL = ['/', '/favicon.svg', '/manifest.json']
 
 self.addEventListener('install', (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL)))

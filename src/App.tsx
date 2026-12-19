@@ -90,11 +90,24 @@ type Employee = { id: string; name: string; role: EmployeeRole; active: boolean 
 
 const money = (amount: number) => `NPR ${Math.round(amount).toLocaleString('en-IN')}`
 const photo = (id: string) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=800&q=85`
+const pexelsPhoto = (id: number) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800`
+const commonsPhoto = (name: string) => `https://commons.wikimedia.org/wiki/Special:FilePath/${name}?width=800`
+const menuCategories = ['Tea & coffee', 'Chatpate & snacks', 'Noodles', 'Sides & more']
+const menuImagePresets = [
+  { label: 'Tea', url: photo('photo-1576092768241-dec231879fc3') },
+  { label: 'Coffee', url: pexelsPhoto(3000152) },
+  { label: 'Snacks', url: photo('photo-1512621776951-a57141f2eefd') },
+  { label: 'Gravy', url: pexelsPhoto(37485643) },
+  { label: 'Noodles', url: photo('photo-1473093295043-cdd812d0e601') },
+  { label: 'Soup', url: photo('photo-1547592180-85f173990554') },
+  { label: 'Fries', url: pexelsPhoto(9328478) },
+  { label: 'Salad', url: pexelsPhoto(6653876) },
+]
 const mapsUrl = 'https://maps.app.goo.gl/YNP6GGc11MXMy7bs7'
 const storageKey = 'shambhavi-demo-state-v1'
 const tableCountStorageKey = 'shambhavi-table-count-v1'
 const tableConfigStorageKey = 'shambhavi-table-config-v2'
-const menuStorageKey = 'shambhavi-menu-v1'
+const menuStorageKey = 'shambhavi-menu-v5'
 const localeStorageKey = 'shambhavi-locale-v1'
 const wifiConfigStorageKey = 'shambhavi-wifi-config-v1'
 const groupStorageKey = 'shambhavi-groups-v1'
@@ -165,35 +178,87 @@ function loadTableConfig(): TableConfig {
 
 const menuSeed: MenuItem[] = [
   {
-    id: 'thukpa', name: 'Vegetable thukpa', description: 'A comforting noodle soup with fresh vegetables in a vegetarian broth', price: 220,
-    category: 'Local favorites', image: photo('photo-1547592180-85f173990554'), tag: 'Guest favorite', available: true,
+    id: 'tea', name: 'Milk tea', description: 'Sweet milk tea, brewed strong', price: 25,
+    category: 'Tea & coffee', image: photo('photo-1576092768241-dec231879fc3'), tag: 'Local favorite', available: true,
+  },
+  {
+    id: 'lemon-tea', name: 'Lemon tea', description: 'Refreshing black tea with fresh lemon', price: 25,
+    category: 'Tea & coffee', image: pexelsPhoto(14261356), available: true,
+  },
+  {
+    id: 'black-tea', name: 'Black tea', description: 'Plain, freshly brewed black tea', price: 20,
+    category: 'Tea & coffee', image: photo('photo-1576092768241-dec231879fc3'), available: true,
+  },
+  {
+    id: 'milk-coffee', name: 'Milk coffee', description: 'Hot coffee mixed with milk', price: 60,
+    category: 'Tea & coffee', image: pexelsPhoto(3000152), available: true,
+  },
+  {
+    id: 'black-coffee', name: 'Black coffee', description: 'Strong black coffee, no milk', price: 40,
+    category: 'Tea & coffee', image: pexelsPhoto(6207297), available: true,
   },
   {
     id: 'chatpate', name: 'Chatpate', description: 'Tangy, crunchy street-style snack with a lively kick', price: 120,
-    category: 'Local favorites', image: photo('photo-1512621776951-a57141f2eefd'), tag: 'Guest favorite', available: true,
+    category: 'Chatpate & snacks', image: photo('photo-1512621776951-a57141f2eefd'), tag: 'Guest favorite', available: true,
   },
   {
-    id: 'chowmein', name: 'Vegetable chowmein', description: 'Stir-fried noodles tossed with fresh vegetables', price: 220,
-    category: 'Noodles & more', image: photo('photo-1473093295043-cdd812d0e601'), tag: 'Guest favorite', available: true,
+    id: 'sukkha', name: 'Sukkha', description: 'Crisp fried snack from the chaat counter', price: 50,
+    category: 'Chatpate & snacks', image: photo('photo-1512621776951-a57141f2eefd'), available: true,
   },
   {
-    id: 'sandwich', name: 'Vegetable toasted sandwich', description: 'A warm toasted sandwich filled with fresh vegetables and cheese', price: 180,
-    category: 'Cafe classics', image: photo('photo-1528735602780-2552fd46c7af'), available: true,
+    id: 'goro', name: 'Goro', description: 'Spiced chaat-style snack, lightly sweet and tangy', price: 50,
+    category: 'Chatpate & snacks', image: photo('photo-1512621776951-a57141f2eefd'), available: true,
   },
   {
-    id: 'momo', name: 'Steamed vegetable momo', description: 'Hand-folded vegetable dumplings served with dipping sauce', price: 200,
-    category: 'Cafe classics', image: photo('photo-1563245372-f21724e3856d'), available: true,
+    id: 'paneer-sogha', name: 'Paneer sogha', description: 'Soft paneer pieces in a light onion gravy', price: 100,
+    category: 'Chatpate & snacks', image: pexelsPhoto(37485643), available: true,
   },
   {
-    id: 'tea', name: 'Milk tea', description: 'A freshly brewed cup, best enjoyed slowly', price: 60,
-    category: 'Tea & coffee', image: photo('photo-1576092768241-dec231879fc3'), tag: 'Local favorite', available: true,
+    id: 'thukpa-choffate', name: 'Thukpa choffate', description: 'Hot thukpa served with spiced choffate', price: 70,
+    category: 'Chatpate & snacks', image: photo('photo-1547592180-85f173990554'), available: true,
+  },
+  {
+    id: 'aalu-nimki', name: 'Aalu nimki', description: 'Crisp spiced potato patty, fried to a golden crunch', price: 70,
+    category: 'Chatpate & snacks', image: pexelsPhoto(36870963), available: true,
+  },
+  {
+    id: 'chowmein', name: 'Chow min', description: 'Stir-fried noodles tossed with fresh vegetables', price: 170,
+    category: 'Noodles', image: photo('photo-1473093295043-cdd812d0e601'), tag: 'Guest favorite', available: true,
+  },
+  {
+    id: 'aaloo-chowmin', name: 'Aata chowmin', description: 'Chow min with fluffy potato and vegetables', price: 190,
+    category: 'Noodles', image: photo('photo-1473093295043-cdd812d0e601'), available: true,
+  },
+  {
+    id: 'paneer-chowmin', name: 'Paneer chowmin', description: 'Chow min loaded with soft paneer cubes', price: 200,
+    category: 'Noodles', image: photo('photo-1473093295043-cdd812d0e601'), available: true,
+  },
+  {
+    id: 'kodo-chowmin', name: 'Kodo chowmin', description: 'Chow min with kodo (wheat) and vegetables', price: 200,
+    category: 'Noodles', image: photo('photo-1473093295043-cdd812d0e601'), available: true,
+  },
+  {
+    id: 'thukpa', name: 'Thukpa', description: 'A comforting noodle soup with fresh vegetables in a vegetarian broth', price: 80,
+    category: 'Noodles', image: photo('photo-1547592180-85f173990554'), available: true,
+  },
+  {
+    id: 'french-fries', name: 'French fries', description: 'Crisp golden fries, served hot', price: 140,
+    category: 'Sides & more', image: pexelsPhoto(9328478), available: true,
+  },
+  {
+    id: 'special-salad', name: 'Special salad', description: 'Fresh mixed greens with house dressing', price: 40,
+    category: 'Sides & more', image: pexelsPhoto(6653876), available: true,
+  },
+  {
+    id: 'aloo-khaja', name: 'Aloo khaja set', description: 'Crisp flaky khaja served with aloo side', price: 60,
+    category: 'Sides & more', image: commonsPhoto('Khaja.jpg'), available: true,
   },
 ]
 
 const seededOrders: Order[] = [
-  { id: '1042', table: '03', items: [{ id: 'chowmein', name: 'Vegetable chowmein', quantity: 2, price: 220 }, { id: 'chatpate', name: 'Chatpate', quantity: 1, price: 120 }], total: 560, status: 'Preparing', time: '2 min ago', payment: 'Cash' },
-  { id: '1043', table: '11', items: [{ id: 'momo', name: 'Steamed vegetable momo', quantity: 1, price: 200 }, { id: 'tea', name: 'Milk tea', quantity: 2, price: 60 }], total: 320, status: 'Received', time: 'Just now', payment: 'Cash' },
-  { id: '1041', table: '06', items: [{ id: 'sandwich', name: 'Toasted sandwich', quantity: 1, price: 180 }], total: 180, status: 'Ready', time: '5 min ago', payment: 'Online demo' },
+  { id: '1042', table: '03', items: [{ id: 'chowmein', name: 'Chow min', quantity: 2, price: 170 }, { id: 'chatpate', name: 'Chatpate', quantity: 1, price: 120 }], total: 460, status: 'Preparing', time: '2 min ago', payment: 'Cash' },
+  { id: '1043', table: '11', items: [{ id: 'paneer-chowmin', name: 'Paneer chowmin', quantity: 1, price: 200 }, { id: 'tea', name: 'Milk tea', quantity: 2, price: 25 }], total: 250, status: 'Received', time: 'Just now', payment: 'Cash' },
+  { id: '1041', table: '06', items: [{ id: 'thukpa', name: 'Thukpa', quantity: 1, price: 80 }], total: 80, status: 'Ready', time: '5 min ago', payment: 'Online demo' },
 ]
 
 const initialRequests: StaffRequest[] = [
@@ -208,8 +273,9 @@ function loadDemoState() {
       const orders = state.orders.map((order) => ({
         ...order,
         items: order.items.map((item) => item.id === 'chowmein'
-          ? { ...item, name: 'Vegetable chowmein' }
-          : item.id === 'momo' ? { ...item, name: 'Steamed vegetable momo' } : item),
+          ? { ...item, name: 'Chow min' }
+          : item.id === 'paneer-chowmin' ? { ...item, name: 'Paneer chowmin' }
+          : item.id === 'thukpa' ? { ...item, name: 'Thukpa' } : item),
       }))
       return { ...state, orders }
     }
@@ -341,6 +407,8 @@ function App() {
   const [printingTable, setPrintingTable] = useState<string | null>(null)
   const tableSelectorRef = useRef<HTMLDivElement>(null)
   const [tableEditor, setTableEditor] = useState<{ currentNumber: string; nextNumber: string } | null>(null)
+  const [confirmDialog, setConfirmDialog] = useState<{ message: string; action: () => void } | null>(null)
+  const askConfirm = (message: string, action: () => void) => setConfirmDialog({ message, action })
   const [items, setItems] = useState(loadMenuItems)
   const [menuDraft, setMenuDraft] = useState<MenuDraft | null>(null)
   const [cart, setCart] = useState<CartEntry[]>([])
@@ -449,6 +517,28 @@ function App() {
     const timeout = window.setTimeout(() => setToast(''), 3000)
     return () => window.clearTimeout(timeout)
   }, [toast])
+
+  const modalOpen = placeOrderOpen || orderPlacedOpen || checkoutOpen || wifiOpen || waiterOpen || menuDraft !== null || tableEditor !== null || staffPasscodeOpen || confirmDialog !== null
+  useEffect(() => {
+    if (!modalOpen) return
+    const openElement = document.activeElement as HTMLElement | null
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      event.stopPropagation()
+      if (confirmDialog) setConfirmDialog(null)
+      if (tableEditor) setTableEditor(null)
+      if (menuDraft) setMenuDraft(null)
+      if (staffPasscodeOpen) setStaffPasscodeOpen(false)
+      if (waiterOpen) setWaiterOpen(false)
+      if (wifiOpen) setWifiOpen(false)
+      if (orderPlacedOpen) setOrderPlacedOpen(false)
+      if (placeOrderOpen) setPlaceOrderOpen(false)
+      if (checkoutOpen) setCheckoutOpen(false)
+      openElement?.focus()
+    }
+    document.addEventListener('keydown', closeOnEscape, true)
+    return () => document.removeEventListener('keydown', closeOnEscape, true)
+  }, [modalOpen, confirmDialog, tableEditor, menuDraft, staffPasscodeOpen, waiterOpen, wifiOpen, orderPlacedOpen, placeOrderOpen, checkoutOpen])
 
   const categories = ['Everything', ...new Set(items.map((item) => item.category))]
   const visibleItems = items.filter((item) => item.available && (category === 'Everything' || item.category === category))
@@ -720,15 +810,15 @@ function App() {
   const openMenuEditor = (item?: MenuItem) => {
     setMenuDraft(item
       ? { id: item.id, name: item.name, description: item.description, price: String(item.price), category: item.category, image: item.image, tag: item.tag ?? '', vegetarianConfirmed: true }
-      : { name: '', description: '', price: '', category: 'Local favorites', image: '', tag: '', vegetarianConfirmed: false })
+      : { name: '', description: '', price: '', category: 'Tea & coffee', image: '', tag: '', vegetarianConfirmed: true })
   }
 
   const saveMenuItem = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (!menuDraft) return
     const price = Number(menuDraft.price)
-    if (!menuDraft.name.trim() || !menuDraft.description.trim() || !menuDraft.category.trim() || !Number.isFinite(price) || price <= 0 || !menuDraft.vegetarianConfirmed) {
-      setToast('Enter the item details, a valid price, and confirm it is vegetarian')
+    if (!menuDraft.name.trim() || !Number.isFinite(price) || price <= 0 || !menuDraft.vegetarianConfirmed) {
+      setToast('Enter the item name, a valid price, and confirm it is vegetarian')
       return
     }
     const existing = items.find((item) => item.id === menuDraft.id)
@@ -753,11 +843,12 @@ function App() {
   }
 
   const deleteMenuItem = (item: MenuItem) => {
-    if (!window.confirm(`Delete "${item.name}" from the menu?`)) return
-    if (category === item.category && items.filter((entry) => entry.category === item.category).length === 1) setCategory('Everything')
-    setItems((current) => current.filter((entry) => entry.id !== item.id))
-    setCart((current) => current.filter((entry) => entry.item.id !== item.id))
-    setToast(`${item.name} deleted from the menu`)
+    askConfirm(`Delete "${item.name}" from the menu?`, () => {
+      if (category === item.category && items.filter((entry) => entry.category === item.category).length === 1) setCategory('Everything')
+      setItems((current) => current.filter((entry) => entry.id !== item.id))
+      setCart((current) => current.filter((entry) => entry.item.id !== item.id))
+      setToast(`${item.name} deleted from the menu`)
+    })
   }
 
   const addTable = () => {
@@ -775,11 +866,12 @@ function App() {
       setToast('Keep at least one active table')
       return
     }
-    if (!window.confirm(`Remove table ${number}? Its printed QR code will no longer be valid.`)) return
-    const remaining = tableConfig.numbers.filter((entry) => entry !== Number(number))
-    setTableConfig((current) => ({ ...current, numbers: current.numbers.filter((entry) => entry !== Number(number)) }))
-    if (table === number) chooseTable(String(remaining[0]).padStart(2, '0'))
-    setToast(`Table ${number} removed`)
+    askConfirm(`Remove table ${number}? Its printed QR code will no longer be valid.`, () => {
+      const remaining = tableConfig.numbers.filter((entry) => entry !== Number(number))
+      setTableConfig((current) => ({ ...current, numbers: current.numbers.filter((entry) => entry !== Number(number)) }))
+      if (table === number) chooseTable(String(remaining[0]).padStart(2, '0'))
+      setToast(`Table ${number} removed`)
+    })
   }
 
   const saveTableNumber = (event: React.FormEvent<HTMLFormElement>) => {
@@ -797,16 +889,18 @@ function App() {
     }
     if (nextNumber === Number(tableEditor.currentNumber)) {
       setTableEditor(null)
+      setToast(`Table updated to ${formattedNumber}`)
       return
     }
-    if (!window.confirm(`Change table ${tableEditor.currentNumber} to ${formattedNumber}? Print a new QR code; the old code will stop working.`)) return
-    setTableConfig((current) => ({
-      numbers: current.numbers.map((number) => number === Number(tableEditor.currentNumber) ? nextNumber : number).sort((a, b) => a - b),
-      nextNumber: current.nextNumber,
-    }))
-    if (table === tableEditor.currentNumber) chooseTable(formattedNumber)
-    setTableEditor(null)
-    setToast(`Table updated to ${formattedNumber}`)
+    askConfirm(`Change table ${tableEditor.currentNumber} to ${formattedNumber}? Print a new QR code; the old code will stop working.`, () => {
+      setTableConfig((current) => ({
+        numbers: current.numbers.map((number) => number === Number(tableEditor.currentNumber) ? nextNumber : number).sort((a, b) => a - b),
+        nextNumber: current.nextNumber,
+      }))
+      if (table === tableEditor.currentNumber) chooseTable(formattedNumber)
+      setTableEditor(null)
+      setToast(`Table updated to ${formattedNumber}`)
+    })
   }
 
   const addGroupMember = (event: React.FormEvent<HTMLFormElement>) => {
@@ -888,8 +982,8 @@ function App() {
         tableNumbers.indexOf(table) !== -1 ? (
         <main className="guest-workspace">
           <div className="guest-topline">
-            <div className="welcome-copy"><span className="eyebrow"><Sparkles size={13} /> GOOD EVENING, TABLE {table}</span><h1>Itahari,<br /><em>come hungry.</em></h1><p>A friendly local cafe for a comforting bowl, a quick bite, and one more cup of tea.</p><div className="guest-rating"><span><Star size={14} fill="currentColor" /> 4.5</span><span>10 Google reviews</span></div></div>
-            <div className="welcome-image"><img src={photo('photo-1414235077428-338989a2e8c0')} alt="Illustrative restaurant dining scene" loading="eager" /><div className="image-caption"><span>SHAMBHAVI EATERY · ITAHARI</span><strong>Good food.<br />A warm welcome.</strong></div></div>
+            <div className="welcome-copy"><span className="eyebrow"><Sparkles size={13} /> GOOD EVENING, TABLE {table}</span><h1>Itahari,<br /><em>come hungry.</em></h1><p>Your veg hub in Itahari — a comforting bowl, a quick bite, and one more cup of tea.</p><div className="guest-rating"><span><Star size={14} fill="currentColor" /> 4.5</span><span>10 Google reviews</span></div></div>
+            <div className="welcome-image"><img src={photo('photo-1414235077428-338989a2e8c0')} alt="Illustrative restaurant dining scene" loading="eager" /><div className="image-caption"><span>SHAMBHAVI EATERY · VEG HUB</span><strong>Good food.<br />A warm welcome.</strong></div></div>
           </div>
 
           <section className="venue-strip" aria-label="Venue details"><a className="venue-location" href={mapsUrl} target="_blank" rel="noreferrer"><MapPin size={17} /><span><b>FIND US</b>9 Laligurans Marga, Itahari, Koshi Province 56705</span><ArrowRight size={15} /></a><a className="venue-phone" href="tel:9824330939"><Phone size={16} /><span><b>CALL THE EATERY</b>982-4330939</span></a><div className="venue-features"><span>Wheelchair-accessible entrance</span><span>LGBTQ+ friendly</span><button type="button" onClick={openWifiAccess}><Wifi size={13} /> {t.wifi}</button></div></section>
@@ -911,7 +1005,7 @@ function App() {
                     const quantity = cart.find((entry) => entry.item.id === item.id)?.quantity ?? 0
                     return <article className="dish-card" key={item.id}>
                       <div className="dish-photo"><img src={item.image} alt={item.name} loading="lazy" />{item.tag && <span className="dish-tag">{item.tag}</span>}</div>
-                      <div className="dish-details"><div className="dish-title-line"><h3>{item.name}</h3><span>{money(item.price)}</span></div><p>{item.description}</p><div className="dish-action"><span className="diet-tag"><Leaf size={13} /> VEGETARIAN</span>{quantity ? <QuantityControl value={quantity} onMinus={() => changeQuantity(item, -1)} onPlus={() => changeQuantity(item, 1)} /> : <button className="add-button" onClick={() => changeQuantity(item, 1)} aria-label={`Add ${item.name}`}><Plus size={16} /> Add</button>}</div></div>
+                      <div className="dish-details"><div className="dish-title-line"><h3>{item.name}</h3><span>{money(item.price)}</span></div>{item.description && <p>{item.description}</p>}<div className="dish-action"><span className="diet-tag"><Leaf size={13} /> VEGETARIAN</span>{quantity ? <QuantityControl value={quantity} onMinus={() => changeQuantity(item, -1)} onPlus={() => changeQuantity(item, 1)} /> : <button className="add-button" onClick={() => changeQuantity(item, 1)} aria-label={`Add ${item.name}`}><Plus size={16} /> Add</button>}</div></div>
                     </article>
                   })}
                 </div>
@@ -1092,9 +1186,9 @@ function App() {
         <div className="modal-heading"><div><span className="eyebrow"><Leaf size={13} /> VEGETARIAN MENU</span><h2 id="menu-editor-title">{menuDraft.id ? 'Edit menu item' : 'Add menu item'}</h2></div><button className="icon-button" onClick={() => setMenuDraft(null)} aria-label="Close menu editor"><X size={18} /></button></div>
         <form className="editor-form" onSubmit={saveMenuItem}>
           <label htmlFor="menu-item-name">Item name</label><input id="menu-item-name" required maxLength={70} value={menuDraft.name} onChange={(event) => setMenuDraft({ ...menuDraft, name: event.target.value })} />
-          <label htmlFor="menu-item-description">Description</label><textarea id="menu-item-description" required maxLength={240} rows={3} value={menuDraft.description} onChange={(event) => setMenuDraft({ ...menuDraft, description: event.target.value })} />
-          <div className="editor-field-row"><div><label htmlFor="menu-item-price">Price (NPR)</label><input id="menu-item-price" required type="number" min="1" step="1" value={menuDraft.price} onChange={(event) => setMenuDraft({ ...menuDraft, price: event.target.value })} /></div><div><label htmlFor="menu-item-category">Category</label><input id="menu-item-category" required maxLength={40} value={menuDraft.category} onChange={(event) => setMenuDraft({ ...menuDraft, category: event.target.value })} /></div></div>
-          <label htmlFor="menu-item-image">Image URL <span>Optional</span></label><input id="menu-item-image" type="url" placeholder="https://example.com/dish.jpg" value={menuDraft.image} onChange={(event) => setMenuDraft({ ...menuDraft, image: event.target.value })} />
+          <label htmlFor="menu-item-description">Description <span>Optional</span></label><textarea id="menu-item-description" maxLength={240} rows={3} placeholder="A short line about how it's made or served" value={menuDraft.description} onChange={(event) => setMenuDraft({ ...menuDraft, description: event.target.value })} />
+          <div className="editor-field-row"><div><label htmlFor="menu-item-price">Price (NPR)</label><input id="menu-item-price" required type="number" min="1" step="1" value={menuDraft.price} onChange={(event) => setMenuDraft({ ...menuDraft, price: event.target.value })} /></div><div><label htmlFor="menu-item-category">Category</label><select id="menu-item-category" required value={menuDraft.category} onChange={(event) => setMenuDraft({ ...menuDraft, category: event.target.value })}>{[...menuCategories, ...(menuDraft.category && !menuCategories.includes(menuDraft.category) ? [menuDraft.category] : [])].map((entry) => <option key={entry} value={entry}>{entry}</option>)}</select></div></div>
+          <div><span className="editor-image-label">Dish photo <span>Tap to pick · Optional</span></span><div className="editor-image-pick">{menuImagePresets.map((preset) => <button key={preset.label} type="button" aria-label={`Use ${preset.label} photo`} aria-pressed={menuDraft.image === preset.url} onClick={() => setMenuDraft({ ...menuDraft, image: menuDraft.image === preset.url ? '' : preset.url })}><img src={preset.url} alt="" loading="lazy" /><span>{preset.label}</span></button>)}</div><label className="editor-custom-image" htmlFor="menu-item-image">Custom photo URL <span>Optional</span></label><input id="menu-item-image" type="url" placeholder="https://…" value={menuImagePresets.some((preset) => preset.url === menuDraft.image) ? '' : menuDraft.image} onChange={(event) => setMenuDraft({ ...menuDraft, image: event.target.value })} /></div>
           <label htmlFor="menu-item-tag">Menu tag <span>Optional</span></label><input id="menu-item-tag" maxLength={30} placeholder="Guest favorite" value={menuDraft.tag} onChange={(event) => setMenuDraft({ ...menuDraft, tag: event.target.value })} />
           <label className="vegetarian-confirm"><input type="checkbox" required checked={menuDraft.vegetarianConfirmed} onChange={(event) => setMenuDraft({ ...menuDraft, vegetarianConfirmed: event.target.checked })} /><span>I confirm this dish is vegetarian.</span></label>
           <div className="editor-actions"><button className="outline-button" type="button" onClick={() => setMenuDraft(null)}>Cancel</button><button className="primary-button" type="submit">{menuDraft.id ? 'Save changes' : 'Add to menu'}</button></div>
@@ -1114,6 +1208,7 @@ function App() {
         <form className="editor-form" onSubmit={unlockStaffWorkspace}><label htmlFor="staff-passcode">Demo passcode</label><input id="staff-passcode" type="password" value={staffPasscode} onChange={(event) => setStaffPasscode(event.target.value)} autoFocus /><p>Shared demo code (not a security control): <b>shambhavi-2026</b></p><button className="primary-button checkout-submit" type="submit">Open staff workspace <ArrowRight size={16} /></button></form>
         <div className="demo-notice staff-demo-warning"><CircleHelp size={16} /><span>Anyone using this app can access staff tools. Never use real operational or sensitive data here.</span></div>
       </section></div>}
+      {confirmDialog && <div className="modal-backdrop" onClick={() => setConfirmDialog(null)}><section className="waiter-modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-dialog-title" onClick={(event) => event.stopPropagation()}><div className="modal-heading"><div><span className="eyebrow">PLEASE CONFIRM</span><h2 id="confirm-dialog-title">Are you sure?</h2></div></div><p>{confirmDialog.message}</p><div className="editor-actions"><button className="outline-button" type="button" onClick={() => setConfirmDialog(null)}>Cancel</button><button className="primary-button" type="button" onClick={() => { confirmDialog.action(); setConfirmDialog(null) }}>Confirm</button></div></section></div>}
       {toast && <div className="toast-message"><CheckCircle2 size={17} />{toast}</div>}
       <footer className="app-footer"><span>SHAMBHAVI EATERY <span className="footer-period">·</span> ITAHARI, NEPAL</span><span>MENU AND PRICES ARE DEMO CONTENT · PLEASE CONFIRM WITH STAFF.</span></footer>
     </div>
@@ -1144,7 +1239,7 @@ function OrderTracking({ order, orders, locale, onBrowse, onChangeQuantity, onCh
         <span className="eyebrow"><span className="live-dot" /> ORDER #{order.id} · TABLE {order.table}</span>
         <h2>{order.status === 'Ready' ? 'Your order is ready.' : order.status === 'Served' ? 'Enjoy every bite.' : 'Good things are cooking.'}</h2>
         <p>We’ll keep this page up to date as your meal makes its way to you.</p>
-        <div className="progress-track">{steps.map((step, index) => <div className={`progress-step ${index <= activeIndex ? 'done' : ''} ${index === activeIndex ? 'now' : ''}`} key={step}><span className="progress-marker">{index < activeIndex ? <Check size={14} /> : index + 1}</span><span>{step}</span></div>)}</div>
+        <div className="progress-track" aria-live="polite">{steps.map((step, index) => <div className={`progress-step ${index <= activeIndex ? 'done' : ''} ${index === activeIndex ? 'now' : ''}`} key={step}><span className="progress-marker">{index < activeIndex ? <Check size={14} /> : index + 1}</span><span>{step}</span></div>)}</div>
         <div className="tracking-estimate"><span className="estimate-icon"><Clock3 size={19} /></span><div><b>{order.status === 'Preparing' ? 'About 12 minutes' : order.status === 'Ready' ? 'Come on up' : 'We’ve got your order'}</b><span>{order.status === 'Preparing' ? 'Estimated kitchen time' : 'We’ll update this as soon as we can'}</span></div><ArrowDownRight size={17} /></div>
         {order.status === 'Served' && <div className="review-prompt"><span>{locale === 'ne' ? 'यो अनुभव कस्तो थियो?' : 'How was your visit?'}</span>{googleReviewUrl ? <><button className="outline-button" onClick={() => window.open(googleReviewUrl, '_blank', 'noopener,noreferrer')}><ExternalLink size={14} /> {uiText[locale].review}</button><button className="outline-button" onClick={copyReviewLink}><Copy size={14} /> Copy link</button></> : <p>Thank you for visiting Shambhavi Eatery.</p>}</div>}
       </div>

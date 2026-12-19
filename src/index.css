@@ -1,13 +1,16 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display:ital@0;1&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Devanagari:wght@500;700&display=swap');
 
 :root {
   --paper: #f8f7f2;
   --pine: #183b2b;
   --tomato: #c6533c;
+  --moss: #5e896a;
+  --clay: #9b7541;
   --muted: #747d70;
   --line: #e8e7de;
-  --sans: 'DM Sans', 'Segoe UI', sans-serif;
-  --serif: 'DM Serif Display', Georgia, serif;
+  --white: #ffffff;
+  --sans: 'DM Sans', 'Noto Sans Devanagari', 'Segoe UI', sans-serif;
+  --serif: 'DM Serif Display', 'Noto Serif Devanagari', Georgia, serif;
   font-family: var(--sans);
   color: #3e4b40;
   background: var(--paper);
